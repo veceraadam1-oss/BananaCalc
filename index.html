@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BananaCalc 🍌</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff3b0, #ffd60a);
+      font-family: Arial;
+    }
+
+    .calc {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      width: 300px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    #display {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  font-size: 24px;
+  text-align: right;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffd60a;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ffcc00;
+    }
+
+    .op {
+      background: #ffb703;
+    }
+
+    .eq {
+      background: #fb8500;
+      color: white;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="calc">
+  <h1>🍌 BananaCalc</h1>
+
+  <input id="display" disabled>
+
+  <div class="buttons">
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="op" onclick="add('/')">÷</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="op" onclick="add('*')">×</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button class="op" onclick="add('-')">-</button>
+
+    <button class="zero" onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button onclick="clearAll()">C</button>
+    <button class="eq" onclick="calc()">=</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function add(value) {
+  if (value === "*") value = "×";
+  if (value === "/") value = "÷";
+
+  display.value += value;
+}
+
+function clearAll() {
+  display.value = "";
+}
+
+function calc() {
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error 🍌";
+  }
+}
+</script>
+
+</body>
+</html>
